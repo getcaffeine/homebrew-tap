@@ -12,29 +12,30 @@ class Caffeine < Formula
   # One universal binary for Apple silicon and Intel.
   on_macos do
     on_arm do
-      url "https://pkg.getcaffeine.dev/bin/caffeine-1.7.0-universal-apple-darwin.tar.gz"
-      sha256 "0707d92f771d67e66f317625d3820204932c1225bfedd7f1d54f6b925745d56b"
+      url "https://pkg.getcaffeine.dev/bin/caffeine-1.8.0-universal-apple-darwin.tar.gz"
+      sha256 "ebfcd371917dc3c6bd48d776fd739ab15bbebd1acecc961dbc975bb810c5faee"
     end
     on_intel do
-      url "https://pkg.getcaffeine.dev/bin/caffeine-1.7.0-universal-apple-darwin.tar.gz"
-      sha256 "0707d92f771d67e66f317625d3820204932c1225bfedd7f1d54f6b925745d56b"
+      url "https://pkg.getcaffeine.dev/bin/caffeine-1.8.0-universal-apple-darwin.tar.gz"
+      sha256 "ebfcd371917dc3c6bd48d776fd739ab15bbebd1acecc961dbc975bb810c5faee"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://pkg.getcaffeine.dev/bin/caffeine-1.7.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "a6c3659c66a5f1bb558fc0b8ddd4df456c7aa7ccddf72b2d023fec2a35b0ba7d"
+      url "https://pkg.getcaffeine.dev/bin/caffeine-1.8.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "7a2f6673a99bbc869866770750f04a43ef122ee04bb0ed6f308b7739cd976563"
     end
     on_arm do
-      url "https://pkg.getcaffeine.dev/bin/caffeine-1.7.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "198577d1a6f25232f26fe9003b45bca7ac7474c47f0b9681f7c1954f2e74b115"
+      url "https://pkg.getcaffeine.dev/bin/caffeine-1.8.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "938a3c56a1c466bbbca190f0d400d013c66e8f28fabb3292a250382debc80650"
     end
   end
 
   def install
     bin.install "caffeine"
     bin.install "caffeine-event" if File.exist?("caffeine-event")
+    bin.install "caffeine-runner" if File.exist?("caffeine-runner")
     generate_completions_from_executable(bin/"caffeine", "completions")
   end
 
